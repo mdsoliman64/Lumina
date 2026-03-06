@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Project — CSS Exam Documentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --dark: #111010;
+      --accent: #C8965A;
+      --accent2: #E8D5B5;
+      --text: #3A3530;
+      --muted: #8A8279;
+      --white: #FFFFFF;
+      --code-bg: #1e1c1b;
+      --radius: 12px;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    /* SIDEBAR */
+    .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar {
+      background: var(--dark);
+      padding: 40px 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .sidebar-sub {
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    .sidebar nav a {
+      display: block;
+      font-size: 0.83rem;
+      color: rgba(250,247,242,0.55);
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-bottom: 2px;
+    }
+    .sidebar nav a:hover,
+    .sidebar nav a.active { background: rgba(200,150,90,0.15); color: var(--accent); }
+    .sidebar-section {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.25);
+      margin: 24px 0 8px 12px;
+    }
+    /* MAIN */
+    .main { padding: 60px 72px; max-width: 860px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--dark); margin-bottom: 12px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark); margin: 56px 0 16px; border-bottom: 2px solid var(--accent2); padding-bottom: 10px; }
+    h3 { font-size: 1rem; font-weight: 500; color: var(--dark); margin: 28px 0 10px; }
+    p { margin-bottom: 14px; color: var(--text); font-size: 0.95rem; }
+    a { color: var(--accent); }
+    /* BADGE */
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-gold  { background: var(--accent); color: white; }
+    .badge-dark  { background: var(--dark); color: var(--cream); }
+    .badge-light { background: var(--accent2); color: var(--text); }
+    /* INTRO BOX */
+    .intro-box {
+      background: var(--dark);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-bottom: 40px;
+    }
+    .intro-box p { color: rgba(250,247,242,0.75); }
+    /* COLOR PALETTE */
+    .palette { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 28px; }
+    .swatch {
+      width: 80px;
+      text-align: center;
+    }
+    .swatch-block {
+      width: 80px;
+      height: 56px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .swatch span { font-size: 0.7rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+    /* CODE */
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      background: rgba(200,150,90,0.12);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    pre {
+      background: var(--code-bg);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    pre code {
+      background: none;
+      color: #d4b896;
+      font-size: 0.83rem;
+      line-height: 1.7;
+      padding: 0;
+    }
+    .kw  { color: #c97b63; }
+    .sel { color: #8fbcbb; }
+    .val { color: #a3be8c; }
+    .cmt { color: #4c566a; font-style: italic; }
+    /* SECTION CARDS */
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--accent2);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .section-card h3 { margin-top: 0; }
+    /* TASK TABLE */
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.88rem; }
+    thead { background: var(--dark); color: var(--cream); }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--accent2); }
+    tbody tr:hover { background: #FAF0E4; }
+    td:last-child { font-weight: 500; color: var(--accent); }
+    /* LAYOUT DIAGRAM */
+    .layout-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f0ebe3;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 16px 0 28px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+    .diag-row {
+      display: flex;
+      gap: 6px;
+      height: 36px;
+    }
+    .diag-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      flex: 1;
+    }
+    .diag-nav    { background: var(--dark); color: var(--cream); }
+    .diag-hero   { background: linear-gradient(90deg,#F5E4C8,#E8D5B5); color: var(--text); flex: 2; }
+    .diag-ticker { background: var(--dark); color: var(--accent); }
+    .diag-about  { background: #e8f4e8; color: var(--text); }
+    .diag-about2 { background: #e8eef8; color: var(--text); }
+    .diag-srv    { background: #f8e8f8; color: var(--text); }
+    .diag-work   { background: #f8f0e0; color: var(--text); }
+    .diag-test   { background: var(--dark); color: var(--cream); }
+    .diag-cta    { background: #e8f4e8; color: var(--text); }
+    .diag-foot   { background: var(--dark); color: var(--cream); }
+    /* MARKS */
+    .marks-box {
+      background: linear-gradient(135deg, var(--dark), #2a2420);
+      border-radius: var(--radius);
+      padding: 28px 36px;
+      color: var(--cream);
+      margin: 28px 0;
+    }
+    .marks-box h3 { color: var(--accent); margin-top:0; }
+    .marks-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 10px 0; }
+    .marks-row:last-child { border: none; }
+    .marks-name { font-size: 0.88rem; color: rgba(250,247,242,0.7); }
+    .marks-pts  { font-size: 0.95rem; font-weight: 500; color: var(--accent); }
+    .marks-total { font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    /* TIP BOX */
+    .tip {
+      border-left: 3px solid var(--accent);
+      background: rgba(200,150,90,0.08);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      font-size: 0.88rem;
+    }
+    .tip strong { color: var(--accent); }
+    /* CHECKLIST */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .checklist li::before {
+      content: '□';
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-top: -1px;
+      flex-shrink: 0;
+    }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; }
+      .main { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Lumina</div>
+    <div class="sidebar-sub">CSS Exam Docs</div>
+    <nav>
+      <div class="sidebar-section">Getting Started</div>
+      <a href="#overview">Overview</a>
+      <a href="#setup">Setup</a>
+      <a href="#design-system">Design System</a>
+
+      <div class="sidebar-section">Sections</div>
+      <a href="#navbar">Navbar</a>
+      <a href="#hero">Hero</a>
+      <a href="#marquee">Marquee / Ticker</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work / Portfolio</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a href="#footer">Footer</a>
+
+      <div class="sidebar-section">Exam</div>
+      <a href="#grading">Grading Criteria</a>
+      <a href="#checklist">Submission Checklist</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <div style="display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+        <span class="badge badge-gold">CSS Exam</span>
+        <span class="badge badge-dark">Intermediate</span>
+        <span class="badge badge-light">3 Hours</span>
+      </div>
+      <h1>Lumina Studio — Landing Page</h1>
+      <p style="color:var(--muted); font-size:1rem; margin-bottom:28px;">Complete the CSS file to bring this creative studio landing page to life.</p>
+
+      <div class="intro-box">
+        <h3 style="color:var(--cream); margin-bottom:10px;">📋 Your Task</h3>
+        <p>You have been given a fully structured <strong style="color:var(--accent);">index.html</strong> file. Your job is to create <strong style="color:var(--accent);">style.css</strong> from scratch and style the page so it looks like the reference design.</p>
+        <p style="margin-bottom:0;">The HTML must <strong style="color:white;">not be modified</strong>. You will only write CSS. Both files must be in the same folder.</p>
+      </div>
+
+      <div class="layout-diagram">
+        <div class="diag-row"><div class="diag-block diag-nav">navbar — fixed top</div></div>
+        <div class="diag-row">
+          <div class="diag-block diag-hero">hero section — full screen</div>
+        </div>
+        <div class="diag-row"><div class="diag-block diag-ticker">marquee ticker</div></div>
+        <div class="diag-row">
+          <div class="diag-block diag-about">about — left column</div>
+          <div class="diag-block diag-about2">about — right column (cards)</div>
+        </div>
+        <div class="diag-row"><div class="diag-block diag-srv">services — 2×2 grid</div></div>
+        <div class="diag-row"><div class="diag-block diag-work">work / portfolio grid</div></div>
+        <div class="diag-row"><div class="diag-block diag-test">testimonials (dark background)</div></div>
+        <div class="diag-row"><div class="diag-block diag-cta">contact form</div></div>
+        <div class="diag-row"><div class="diag-block diag-foot">footer (dark background)</div></div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <h2>Setup</h2>
+      <p>Create the following folder structure:</p>
+      <pre><code>lumina-project/
+  ├── index.html   ← given to you (do not edit)
+  └── style.css    ← you create this</code></pre>
+      <p>Link your CSS file inside the <code>&lt;head&gt;</code> of the HTML. This is already done for you:</p>
+      <pre><code><span class="kw">&lt;link</span> <span class="val">rel="stylesheet"</span> <span class="val">href="style.css"</span> <span class="kw">/&gt;</span></code></pre>
+      <p>Open <code>index.html</code> in your browser to preview as you work.</p>
+
+      <div class="tip">
+        <strong>💡 Tip:</strong> Use browser DevTools (F12) to inspect elements, test CSS values live, and debug layout issues.
+      </div>
+    </section>
+
+    <!-- DESIGN SYSTEM -->
+    <section id="design-system">
+      <h2>Design System</h2>
+      <p>The entire page uses a consistent set of colors, fonts, and spacing. Define these as <strong>CSS Custom Properties</strong> (variables) at the top of your stylesheet inside <code>:root</code>.</p>
+
+      <h3>Color Palette</h3>
+      <div class="palette">
+        <div class="swatch"><div class="swatch-block" style="background:#FAF7F2;"></div><span>#FAF7F2<br/>cream</span></div>
+        <div class="swatch"><div class="swatch-block" style="background:#111010;"></div><span>#111010<br/>dark</span></div>
+        <div class="swatch"><div class="swatch-block" style="background:#C8965A;"></div><span>#C8965A<br/>accent</span></div>
+        <div class="swatch"><div class="swatch-block" style="background:#E8D5B5;"></div><span>#E8D5B5<br/>accent2</span></div>
+        <div class="swatch"><div class="swatch-block" style="background:#3A3530;"></div><span>#3A3530<br/>text</span></div>
+        <div class="swatch"><div class="swatch-block" style="background:#8A8279;"></div><span>#8A8279<br/>muted</span></div>
+      </div>
+
+      <h3>Typography</h3>
+      <table>
+        <thead><tr><th>Variable</th><th>Font</th><th>Used For</th></tr></thead>
+        <tbody>
+          <tr><td><code>--ff-display</code></td><td>'Playfair Display', serif</td><td>Headings, logo, titles</td></tr>
+          <tr><td><code>--ff-body</code></td><td>'DM Sans', sans-serif</td><td>Body text, nav, buttons</td></tr>
+        </tbody>
+      </table>
+      <p>Both fonts are already loaded from Google Fonts in the HTML <code>&lt;head&gt;</code>. You just need to apply them.</p>
+
+      <h3>CSS Variables Starter</h3>
+      <pre><code><span class="sel">:root</span> {
+  <span class="kw">--cream</span>:   <span class="val">#FAF7F2</span>;
+  <span class="kw">--dark</span>:    <span class="val">#111010</span>;
+  <span class="kw">--accent</span>:  <span class="val">#C8965A</span>;
+  <span class="kw">--accent2</span>: <span class="val">#E8D5B5</span>;
+  <span class="kw">--text</span>:    <span class="val">#3A3530</span>;
+  <span class="kw">--muted</span>:   <span class="val">#8A8279</span>;
+  <span class="kw">--white</span>:   <span class="val">#FFFFFF</span>;
+  <span class="kw">--ff-display</span>: <span class="val">'Playfair Display', serif</span>;
+  <span class="kw">--ff-body</span>:    <span class="val">'DM Sans', sans-serif</span>;
+  <span class="kw">--radius</span>: <span class="val">16px</span>;
+  <span class="kw">--transition</span>: <span class="val">0.3s ease</span>;
+}</code></pre>
+
+      <h3>CSS Reset</h3>
+      <p>Always start your CSS with a reset to remove default browser styles:</p>
+      <pre><code><span class="sel">*, *::before, *::after</span> {
+  <span class="kw">margin</span>: <span class="val">0</span>;
+  <span class="kw">padding</span>: <span class="val">0</span>;
+  <span class="kw">box-sizing</span>: <span class="val">border-box</span>;
+}</code></pre>
+    </section>
+
+    <!-- NAVBAR -->
+    <section id="navbar">
+      <h2>1 · Navbar</h2>
+      <div class="section-card">
+        <h3>Class: <code>.navbar</code></h3>
+        <p>The navbar must be <strong>fixed to the top</strong> of the page so it stays visible while scrolling. Use a semi-transparent background with <code>backdrop-filter: blur()</code> for a frosted-glass effect.</p>
+        <table>
+          <thead><tr><th>Property</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>position</code></td><td><code>fixed</code>, <code>top: 0</code>, <code>left: 0</code>, <code>width: 100%</code></td></tr>
+            <tr><td><code>display</code></td><td><code>flex</code>, <code>align-items: center</code>, <code>justify-content: space-between</code></td></tr>
+            <tr><td><code>padding</code></td><td><code>20px 6%</code></td></tr>
+            <tr><td><code>background</code></td><td><code>rgba(250, 247, 242, 0.92)</code></td></tr>
+            <tr><td><code>backdrop-filter</code></td><td><code>blur(10px)</code></td></tr>
+            <tr><td><code>z-index</code></td><td><code>999</code></td></tr>
+          </tbody>
+        </table>
+        <h3>Class: <code>.nav-logo</code></h3>
+        <p>Apply <code>var(--ff-display)</code> font, large bold size, dark color.</p>
+        <h3>Class: <code>.nav-links</code></h3>
+        <p>Remove list bullets. Use <code>display: flex</code> with <code>gap: 36px</code>.</p>
+        <h3>Class: <code>.nav-btn</code></h3>
+        <p>A pill-shaped button: dark background, white text, <code>border-radius: 100px</code>, padding <code>10px 24px</code>. Add hover effect.</p>
+      </div>
+    </section>
+
+    <!-- HERO -->
+    <section id="hero">
+      <h2>2 · Hero Section</h2>
+      <div class="section-card">
+        <h3>Class: <code>.hero</code></h3>
+        <p>Full viewport height. Use <code>display: flex; flex-direction: column; justify-content: center</code>. Add generous padding (top should clear the navbar: at least <code>140px</code>). Background is a subtle gradient from <code>var(--cream)</code> to a slightly warmer tone.</p>
+        <h3>Class: <code>.hero-title</code></h3>
+        <p>Very large display font. Use <code>clamp(3.5rem, 9vw, 7rem)</code> for responsive sizing. <code>font-weight: 900</code>, tight line-height <code>1.0</code>.</p>
+        <h3>Class: <code>.hero-title-accent</code></h3>
+        <p>Color: <code>var(--accent)</code>. Make it italic too.</p>
+        <h3>Class: <code>.hero-badge</code></h3>
+        <p>Small pill with white background, a border in <code>var(--accent2)</code>, and text in <code>var(--accent)</code>. Use <code>width: fit-content</code>.</p>
+        <h3>Class: <code>.hero-actions</code></h3>
+        <p>Flex row with <code>gap: 24px</code> and <code>align-items: center</code>.</p>
+        <h3>Classes: <code>.btn-primary</code> and <code>.btn-secondary</code></h3>
+        <p><strong>Primary:</strong> dark background, white text, pill shape (<code>border-radius: 100px</code>), hover → accent color.</p>
+        <p><strong>Secondary:</strong> transparent background, text color, with a bottom border only. Hover → accent color.</p>
+        <h3>Class: <code>.hero-stat-row</code></h3>
+        <p>Flex row, gap <code>48px</code>. Add a top border above it to visually separate from the CTA buttons.</p>
+        <h3>Classes: <code>.stat-number</code> and <code>.stat-label</code></h3>
+        <p>Number: display font, large, dark. Label: small, uppercase, letter-spaced, muted color.</p>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section id="marquee">
+      <h2>3 · Marquee Ticker</h2>
+      <div class="section-card">
+        <h3>Class: <code>.marquee-wrap</code></h3>
+        <p>Dark background (<code>var(--dark)</code>). Set <code>overflow: hidden</code> to clip the scrolling text. Padding top and bottom ~18px.</p>
+        <h3>Class: <code>.marquee-track</code></h3>
+        <p>Use <code>display: flex</code>, <code>gap: 40px</code>, <code>white-space: nowrap</code>, and <code>width: max-content</code>. Apply a CSS animation to move the track from left to right continuously.</p>
+        <pre><code><span class="sel">@keyframes marquee</span> {
+  <span class="kw">from</span> { <span class="kw">transform</span>: <span class="val">translateX(0)</span>; }
+  <span class="kw">to</span>   { <span class="kw">transform</span>: <span class="val">translateX(-50%)</span>; }
+}
+
+<span class="sel">.marquee-track</span> {
+  <span class="kw">animation</span>: <span class="val">marquee 20s linear infinite</span>;
+}</code></pre>
+        <div class="tip"><strong>💡 Why -50%?</strong> The HTML has the items duplicated twice. When the track moves back by 50% of its own width, it aligns exactly with its duplicate — creating a seamless loop.</div>
+        <h3>Class: <code>.dot</code></h3>
+        <p>Color: <code>var(--accent)</code>, slightly smaller font size.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>4 · About Section</h2>
+      <div class="section-card">
+        <h3>Class: <code>.about</code></h3>
+        <p>Use <strong>CSS Grid</strong> with two equal columns: <code>grid-template-columns: 1fr 1fr</code>. Large gap (~80px) and padding.</p>
+        <h3>Class: <code>.about-right</code></h3>
+        <p>Flex column with <code>gap: 20px</code> between the three cards.</p>
+        <h3>Class: <code>.about-card</code></h3>
+        <p>White background, subtle border in <code>rgba(200,150,90,0.2)</code>, border-radius <code>var(--radius)</code>, padding ~28px. Add a hover effect: slight upward translate + soft shadow.</p>
+        <h3>Class: <code>.about-card-accent</code></h3>
+        <p>Override to use a dark background and cream text. This card should visually stand out from the other two.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2>5 · Services Section</h2>
+      <div class="section-card">
+        <h3>Class: <code>.services-grid</code></h3>
+        <p>A 2×2 grid using <code>grid-template-columns: repeat(2, 1fr)</code>. Set <code>gap: 2px</code> between cards (the tiny gap creates a divider-line effect).</p>
+        <h3>Class: <code>.service-card</code></h3>
+        <p>White background, generous padding (~52px 44px). Hover: change background to <code>var(--accent2)</code>.</p>
+        <h3>Class: <code>.service-card-dark</code></h3>
+        <p>Override background to <code>var(--dark)</code> and text to <code>var(--cream)</code>. The description text should be at ~60% opacity.</p>
+        <h3>Class: <code>.service-number</code></h3>
+        <p>Small display font, accent color, uppercase, letter-spaced.</p>
+        <h3>Class: <code>.service-link</code></h3>
+        <p>Accent color, small font. On hover, increase <code>letter-spacing</code> slightly for a nice effect.</p>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work">
+      <h2>6 · Work / Portfolio</h2>
+      <div class="section-card">
+        <h3>Class: <code>.work-grid</code></h3>
+        <p>Use a 3-column grid with two rows. Some cards span multiple cells for an editorial layout.</p>
+        <table>
+          <thead><tr><th>Class</th><th>Grid span</th></tr></thead>
+          <tbody>
+            <tr><td><code>.work-card-tall</code></td><td><code>grid-row: span 2</code></td></tr>
+            <tr><td><code>.work-card-wide</code></td><td><code>grid-column: span 2</code></td></tr>
+          </tbody>
+        </table>
+        <h3>Class: <code>.work-card</code></h3>
+        <p>White background, border-radius, <code>overflow: hidden</code>. Hover: translate up + box shadow.</p>
+        <h3>Classes: <code>.work-img-1</code> through <code>.work-img-4</code></h3>
+        <p>Each image placeholder uses a gradient as its background. You can use any four nice gradients. Set <code>height: 240px</code> for regular cards.</p>
+        <pre><code><span class="sel">.work-img-1</span> { <span class="kw">background</span>: <span class="val">linear-gradient(135deg, #F7C5D0, #E89BAA)</span>; }
+<span class="sel">.work-img-2</span> { <span class="kw">background</span>: <span class="val">linear-gradient(135deg, #BFD7FF, #85AAEB)</span>; }
+<span class="sel">.work-img-3</span> { <span class="kw">background</span>: <span class="val">linear-gradient(135deg, #C5F0D0, #7DD99A)</span>; }
+<span class="sel">.work-img-4</span> { <span class="kw">background</span>: <span class="val">linear-gradient(135deg, #F5E4C8, #DDB97A)</span>; }</code></pre>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h2>7 · Testimonials</h2>
+      <div class="section-card">
+        <h3>Class: <code>.testimonials</code></h3>
+        <p>Dark section. Set background to <code>var(--dark)</code>. Override <code>.section-tag</code> and <code>.section-title</code> colors inside here to be readable on dark.</p>
+        <h3>Class: <code>.testimonials-grid</code></h3>
+        <p>Three columns: <code>grid-template-columns: repeat(3, 1fr)</code>.</p>
+        <h3>Class: <code>.testimonial-card</code></h3>
+        <p>Subtle semi-transparent white background on dark: <code>rgba(255,255,255,0.05)</code>, and a light border. Use flex column to push author to bottom.</p>
+        <h3>Class: <code>.testimonial-card-accent</code></h3>
+        <p>Override background with <code>var(--accent)</code>. This highlights the center testimonial.</p>
+        <h3>Class: <code>.author-avatar</code></h3>
+        <p>A 44px circle with accent background, white text, centered using flex. Use <code>border-radius: 50%</code>.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>8 · Contact / CTA</h2>
+      <div class="section-card">
+        <h3>Class: <code>.contact-form</code></h3>
+        <p>Flex column layout with <code>gap: 16px</code>.</p>
+        <h3>Class: <code>.form-row</code></h3>
+        <p>Two-column grid for name + email: <code>grid-template-columns: 1fr 1fr</code>.</p>
+        <h3>Classes: <code>.form-input</code> and <code>.form-textarea</code></h3>
+        <p>White background, rounded corners, a soft accent-colored border. On <code>:focus</code>, change border color to <code>var(--accent)</code> and add a faint glow:</p>
+        <pre><code><span class="sel">.form-input:focus</span> {
+  <span class="kw">border-color</span>: <span class="val">var(--accent)</span>;
+  <span class="kw">box-shadow</span>: <span class="val">0 0 0 3px rgba(200,150,90,0.15)</span>;
+  <span class="kw">outline</span>: <span class="val">none</span>;
+}</code></pre>
+        <h3>Class: <code>.form-textarea</code></h3>
+        <p>Set <code>min-height: 140px</code> and <code>resize: vertical</code>.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="footer">
+      <h2>9 · Footer</h2>
+      <div class="section-card">
+        <h3>Class: <code>.footer</code></h3>
+        <p>Dark background, cream text. Padding: <code>80px 6% 32px</code>.</p>
+        <h3>Class: <code>.footer-top</code></h3>
+        <p>Four-column grid: <code>grid-template-columns: 2fr 1fr 1fr 1fr</code>. Add a bottom border to separate from the copyright bar.</p>
+        <h3>Class: <code>.footer-links h4</code></h3>
+        <p>Small, uppercase, letter-spaced, accent color.</p>
+        <h3>Class: <code>.footer-links a</code></h3>
+        <p>Muted cream color (~60% opacity). On hover, become fully opaque.</p>
+        <h3>Class: <code>.footer-bottom</code></h3>
+        <p>Flex row, space-between. Very small faint text.</p>
+      </div>
+    </section>
+
+    <!-- GRADING -->
+    <section id="grading">
+      <h2>Grading Criteria</h2>
+      <div class="marks-box">
+        <h3>Mark Allocation — Total: 100 marks</h3>
+        <div class="marks-row"><span class="marks-name">CSS Variables &amp; Reset</span><span class="marks-pts">5 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Navbar (fixed, layout, hover)</span><span class="marks-pts">8 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Hero Section (typography, layout, stats)</span><span class="marks-pts">15 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Marquee Animation</span><span class="marks-pts">8 pts</span></div>
+        <div class="marks-row"><span class="marks-name">About Section (2-col grid, cards)</span><span class="marks-pts">10 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Services Grid (2×2, dark variant)</span><span class="marks-pts">10 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Portfolio Grid (spanning cells)</span><span class="marks-pts">12 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Testimonials (dark section, accent card)</span><span class="marks-pts">10 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Contact Form (inputs, focus styles)</span><span class="marks-pts">8 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Footer (4-col grid, links)</span><span class="marks-pts">8 pts</span></div>
+        <div class="marks-row"><span class="marks-name">Hover &amp; Transition Effects (overall)</span><span class="marks-pts">6 pts</span></div>
+        <div class="marks-row" style="border-top: 1px solid rgba(255,255,255,0.15); margin-top:4px; padding-top:14px;">
+          <span class="marks-name" style="color:white; font-weight:500;">Total</span>
+          <span class="marks-total">100 pts</span>
+        </div>
+      </div>
+
+      <h3>What We're Evaluating</h3>
+      <table>
+        <thead><tr><th>Category</th><th>Description</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>Correctness</td><td>Does it match the described layout and styles?</td><td>40%</td></tr>
+          <tr><td>CSS Concepts</td><td>Proper use of Flexbox, Grid, Variables, Animations</td><td>30%</td></tr>
+          <tr><td>Code Quality</td><td>Organized, readable, commented CSS</td><td>20%</td></tr>
+          <tr><td>Detail</td><td>Hover states, transitions, focus styles</td><td>10%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist">
+      <h2>Submission Checklist</h2>
+      <p>Before submitting, verify each item:</p>
+      <ul class="checklist">
+        <li>My file is named exactly <code>style.css</code></li>
+        <li>Both <code>index.html</code> and <code>style.css</code> are in the same folder</li>
+        <li>I have <strong>not</strong> modified <code>index.html</code></li>
+        <li>CSS variables are defined in <code>:root</code></li>
+        <li>Navbar is fixed and uses flexbox layout</li>
+        <li>Hero title uses the display font and is very large</li>
+        <li>Marquee animation plays continuously in an infinite loop</li>
+        <li>About section uses a 2-column CSS Grid</li>
+        <li>Services grid is 2×2 with alternating dark/light cards</li>
+        <li>Portfolio grid has one tall card (row span) and one wide card (column span)</li>
+        <li>Testimonials section has a dark background</li>
+        <li>Form inputs have visible <code>:focus</code> styles</li>
+        <li>Footer uses a 4-column grid</li>
+        <li>All links and buttons have hover effects with transitions</li>
+        <li>Page is tested in Chrome/Firefox and looks correct</li>
+      </ul>
+
+      <div class="tip" style="margin-top:32px;">
+        <strong>🚀 Bonus Challenge:</strong> Add a smooth scroll behavior to the whole page and a subtle fade-in animation to the hero section when the page loads. (+5 bonus marks)
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
